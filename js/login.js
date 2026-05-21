@@ -9,23 +9,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const errorEl = document.getElementById('error-message');
     const btn     = form.querySelector('button[type="submit"]');
 
+    // Mostrar mensaje de registro exitoso si viene del register
+    const successMsg = sessionStorage.getItem('registerSuccess');
+    if (successMsg) {
+        const successEl = document.getElementById('success-message');
+        if (successEl) {
+            successEl.textContent   = successMsg;
+            successEl.style.display = 'block';
+        }
+        sessionStorage.removeItem('registerSuccess');
+    }
+
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
-        //  Leer campos 
         const email    = document.getElementById('email').value.trim();
         const password = document.getElementById('password').value;
 
-        //  Validación cliente 
         errorEl.style.display = 'none';
         errorEl.textContent   = '';
 
         if (!email || !password) {
-            errorEl.textContent = 'Por favor completa todos los campos.';
+            errorEl.textContent   = 'Por favor completa todos los campos.';
             errorEl.style.display = 'block';
             return;
         }
-        //  Llamada a la API
+
         btn.disabled    = true;
         btn.textContent = 'Ingresando...';
 
@@ -39,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Guardar token JWT y datos del usuario
             saveSession(data.data.token, data.data.user);
 
-            // Redirigir al dashboard que corresponde al rol
+            // Redirigir al dashboard según rol
             redirectByRole(data.data.user.role);
 
         } catch (err) {
