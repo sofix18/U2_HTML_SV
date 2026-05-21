@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- BLOQUEO DE SEGURIDAD -->
+
+
+
+
+
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportClub - Dashboard Coach</title>
+    <link rel="stylesheet" href="css/dashboard_coach.css">
+</head>
+<body>
+
+    <nav class="dash-nav">
+        <div class="nav-left" style="display: flex; align-items: center;">
+            <img src="image/logo_empresa_letra_v1.png" alt="Logo" style="height: 35px; margin-right: 12px;">
+            <span class="logo-text logo-dashboard">SportClub <strong>Coach</strong></span>
+        </div>
+        <div class="nav-right">
+            <a href="perfil.html" class="nav-link">Mi Perfil</a>
+            <a href="#" id="btnLogout" class="btn-logout" style="text-decoration: none; display: inline-block;">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    <div class="container-dash">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="#">🏠 Panel Principal</a></li>
+                <li><a href="#">👥 Mis Alumnos</a></li>
+                <li><a href="#">📅 Horarios de Clases</a></li>
+                <li><a href="#">📈 Reportes de Avance</a></li>
+                <li><a href="#">⚙️ Configuración</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <header class="content-header">
+                <h1>Panel del Entrenador</h1>
+                <p>Hoy es <strong>Lunes 13 de Abril</strong>, Bienvenido <span id="userNameDisplay">Claudio.</span></p>
+            </header>
+            
+            <section class="class-selector">
+                <div class="agenda-header">
+                    <h3>📅 Clases programadas para hoy:</h3>
+                </div>
+                <div class="selector-grid">
+                    <button class="btn-time">08:00 - Spinning</button>
+                    <button class="btn-time">10:00 - Boxeo</button>
+                    <button class="btn-time">12:00 - Pilates</button>
+                </div>
+            </section>
+
+            <section class="card-section">
+                <div class="stat-card">
+                    <span class="card-icon">👥</span>
+                    <div class="card-info">
+                        <h3>Cupos Confirmados</h3>
+                        <p>35 / 50</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <span class="card-icon">⏱️</span>
+                    <div class="card-info">
+                        <h3>Próxima Clase</h3>
+                        <p>En 2 hrs</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="data-table-container">
+                <div class="table-header">
+                    <h2>Lista de Alumnos - 08:00 hrs</h2>
+                </div>
+
+                <div style="width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; background: white; border-radius: 8px;">
+                    <table class="data-table" style="width: 100%; min-width: 600px; border-collapse: collapse;">
+                        <thead>
+                            <tr>
+                                <th style="padding: 12px; text-align: left;">Alumno</th>
+                                <th style="padding: 12px; text-align: left;">Edad</th>
+                                <th style="padding: 12px; text-align: center;">Asistencia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 12px;"><strong>Leon Alvarez</strong></td>
+                                <td style="padding: 12px;">31 años</td>
+                                <td style="padding: 12px; text-align: center;"><button class="btn-check">Presente</button></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px;"><strong>Lukas Espinosa</strong></td>
+                                <td style="padding: 12px;">29 años</td>
+                                <td style="padding: 12px; text-align: center;"><button class="btn-check">Presente</button></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px;"><strong>Kiara Espinosa</strong></td>
+                                <td style="padding: 12px;">33 años</td>
+                                <td style="padding: 12px; text-align: center;"><button class="btn-check">Presente</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section> 
+        </main> </div> <script src="js/api.js"></script>
+    <script src="js/dashboards.js"></script>
+</body>
+</html>

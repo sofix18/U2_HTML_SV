@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+
+
+
+
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>SportClub - Dashboard Usuario</title>
+    <link rel="stylesheet" href="css/dashboard_usuario.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" style="display: flex; align-items: center;">
+    <img src="image/logo_empresa_letra_v1.png" alt="Logo" style="height: 35px; margin-right: 12px; vertical-align: middle;">
+    SportClub <strong>Usuario</strong>
+</div>
+        <div class="user-nav">
+    <a href="perfil.html" class="nav-link">Mi Perfil</a>
+    <a href="#" id="btnLogout" class="btn-logout" style="text-decoration: none; display: inline-block;">Cerrar Sesión</a>
+</div>
+    </nav>
+
+    <div class="main-wrapper">
+        <aside class="sidebar">
+            <ul class="menu-list">
+                <li><a href="#">🏠 Mi Resumen</a></li>
+                <li><a href="#">📅 Reservar Clase</a></li>
+                <li><a href="#">📊 Mis Avances</a></li>
+                <li><a href="#">💳 Pagos y Membresía</a></li>
+                <li><a href="#">⚙️ Ajustes</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h1>¡Hola, <span id="userNameDisplay">Kiara espinosa</span>!</h1>
+            <p>Bienvenida de nuevo a tu entrenamiento diario.</p>
+
+            <section class="cards-container">
+                <div class="card">
+                    <span class="card-label">TU PRÓXIMA CLASE</span>
+                    <span class="card-value">08:00 Spinning</span>
+                    <span style="color:#aaa; font-size:13px;">Hoy</span>
+                </div>
+                <div class="card">
+                    <span class="card-label">META SEMANAL</span>
+                    <span class="card-value">15% 📈</span>
+                    <span style="color:#aaa; font-size:13px;">Completado</span>
+                </div>
+                <div class="card">
+                    <span class="card-label">RACHA ACTUAL</span>
+                    <span class="card-value">5 🔥</span>
+                    <span style="color:#aaa; font-size:13px;">Días Seguidos</span>
+                </div>
+            </section>     
+
+            <div class="table-section">
+               <section class="table-section"> <h2>🗓️ Clases Disponibles Hoy</h2> 
+
+                <div style="width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;">
+
+                    <table class="data-table"> 
+                        <thead>
+                            <tr>
+                                <th>Actividad</th>
+                                <th>Horario</th>
+                                <th>Entrenador</th>
+                                <th style="text-align:right;">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Boxeo</strong></td>
+                                <td>10:00 - 11:30 hrs</td>
+                                <td>Claudio</td>
+                                <td style="text-align:right;"><button class="btn-reservar">Reservar</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pilates</strong></td>
+                                <td>12:00 - 13:00 hrs</td>
+                                <td>Claudio</td>
+                                <td style="text-align:right;"><button class="btn-reservar">Reservar</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div> </section> </main> </div> <script src="js/api.js"></script>
+    <script src="js/dashboards.js"></script>
+</body>
+</html>

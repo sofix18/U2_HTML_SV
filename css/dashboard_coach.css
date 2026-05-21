@@ -1,0 +1,197 @@
+:root { /* Variables de color para el dashboard del coach */
+    --rojo-principal: #D32F2F; /* Rojo vibrante para elementos destacados */
+    --rojo-oscuro: #B71C1C; /* Rojo más oscuro para el sidebar */
+    --gris-fondo: #f4f4f4; /* Gris claro para el fondo general */
+    --blanco: #ffffff; /* Blanco puro para tarjetas y tablas */
+    --verde-ok: #28a745; /* Verde para botones de acción positiva */
+} 
+
+body { 
+    margin: 0; padding: 0; /* Reset de márgenes y padding */
+    font-family: 'Segoe UI', sans-serif; /* Fuente moderna y legible */
+    background-color: var(--gris-fondo); /* Fondo gris claro para todo el dashboard */
+}
+
+/* NAVBAR */
+.dash-nav { /* Barra de navegación superior */
+    background-color: var(--rojo-principal); /* Rojo vibrante para destacar la barra de navegación */
+    color: var(--blanco); /* Texto blanco para contraste */
+    padding: 0 30px; /* Espaciado horizontal */
+    display: flex; /* Flexbox para alinear elementos */
+    justify-content: space-between; /* Separar logo y opciones de navegación */
+    align-items: center; /* Centrar verticalmente */
+    height: 70px; /* Altura fija para la barra de navegación */
+}
+
+.logo-dashboard { font-size: 1.4rem; } /* Logo del dashboard con un tamaño de fuente más grande para destacar el nombre del coach */
+/* NAVBAR - OPCIONES DE LA DERECHA */
+.nav-right { 
+    display: flex; 
+    align-items: center; 
+    gap: 20px; 
+}
+
+/* Forzamos el estilo apuntando directamente a la etiqueta 'a' con su clase */
+a.btn-perfil, 
+a.btn-logout { 
+    color: #ffffff !important;        /* Blanco puro forzado */
+    text-decoration: none !important; /* Sin subrayado */
+    border: 1px solid #ffffff !important; /* Borde blanco */
+    padding: 7px 15px; 
+    border-radius: 5px; 
+    font-size: 0.9rem;
+    transition: 0.3s;
+    display: inline-block;
+    background: transparent;
+}
+
+/* Efecto Hover para que cambien al mismo tiempo */
+a.btn-perfil:hover, 
+a.btn-logout:hover { 
+    background: #ffffff !important; 
+    color: var(--rojo-principal) !important; 
+    text-decoration: none !important;
+}
+/* LAYOUT & SIDEBAR */
+.container-dash { display: flex; min-height: calc(100vh - 70px); } /* Contenedor principal con altura completa menos la barra de navegación */
+
+.sidebar { width: 250px; background-color: var(--rojo-oscuro); padding-top: 10px; flex-shrink: 0; } /* Sidebar con ancho fijo y fondo rojo oscuro */
+.sidebar ul { list-style: none; padding: 0; } /* Eliminar estilos de lista para el menú del sidebar */
+
+.sidebar li a { /* Estilo para los enlaces del menú lateral */
+    color: white; text-decoration: none; /* Espaciado y formato para los enlaces del menú lateral */
+    padding: 15px 25px; display: block; /* Espaciado interno para los enlaces del menú lateral */
+    transition: all 0.3s ease; /* Transición suave para el efecto hover en los enlaces del menú lateral */
+    border-left: 5px solid transparent; /* Borde izquierdo transparente para el efecto hover en los enlaces del menú lateral */
+}
+
+/* Efecto hover menú lateral /* Al pasar el mouse sobre un enlace del menú lateral, se resalta con un fondo semitransparente y un borde izquierdo blanco para indicar la selección */
+.sidebar li a:hover { /* Efecto hover para los enlaces del menú lateral */
+    background-color: rgba(255, 255, 255, 0.15); /* Fondo semitransparente para resaltar el enlace del menú lateral al pasar el mouse */
+    border-left: 5px solid white; /* Borde izquierdo blanco para resaltar el enlace del menú lateral al pasar el mouse */
+    padding-left: 30px; /* Aumentar el padding izquierdo para crear un efecto de desplazamiento al resaltar el enlace del menú lateral */
+}
+
+/* CONTENIDO */
+.content { flex: 1; padding: 30px; } /* Área de contenido principal con padding para separar del borde y flex para ocupar el espacio restante */
+
+.content-header { margin-bottom: 20px; } /* Encabezado del contenido con margen inferior para separar del resto del contenido */
+.content-header h1 { margin: 0; color: #333; } /* Título del encabezado del contenido con color oscuro para destacar */
+
+/* Selector de Agenda por Día */
+.class-selector { margin-bottom: 25px; } /* Contenedor para el selector de clases por día con margen inferior para separar del resto del contenido */
+.agenda-header h3 { font-size: 1rem; color: #555; margin-bottom: 10px; } /* Encabezado del selector de clases por día con tamaño de fuente más pequeño y color gris para diferenciarlo del título principal */
+
+.selector-grid {  /* Contenedor para los botones de selección de clases por día con diseño de cuadrícula para organizar los botones en filas y columnas */
+    display: flex; gap: 12px; flex-wrap: wrap; /* Flexbox para organizar los botones con espacio entre ellos y permitir que se ajusten a varias filas si es necesario */
+    background: #fff; padding: 15px; border-radius: 10px; /* Fondo blanco para los botones de selección de clases por día con padding y bordes redondeados para un diseño más limpio */
+    border: 1px dashed #ccc;  /* Borde punteado para resaltar el área del selector de clases por día */
+}
+
+.btn-time { /* Estilo para los botones de selección de clases por día con fondo blanco, borde rojo y texto rojo para destacar los botones de acción */
+    background-color: #fff; border: 1px solid var(--rojo-principal); /* Borde rojo para resaltar los botones de selección de clases por día */
+    color: var(--rojo-principal); padding: 10px 18px; /* Espaciado interno para los botones de selección de clases por día */
+    border-radius: 8px; cursor: pointer; font-weight: 600; /* Fuente más gruesa para los botones de selección de clases por día */
+    transition: 0.3s; /* Transición suave para el efecto hover en los botones de selección de clases por día */
+}
+
+.btn-time:hover { /* Efecto hover para los botones de selección de clases por día con fondo rojo, texto blanco y un ligero efecto de elevación para indicar que el botón es interactivo */
+    background-color: var(--rojo-principal); /* Fondo rojo para resaltar el botón de selección de clases por día al pasar el mouse */
+    color: white; /* Texto blanco para resaltar el botón de selección de clases por día al pasar el mouse */
+    transform: translateY(-2px); /* Efecto de elevación al pasar el mouse sobre el botón de selección de clases por día */
+    box-shadow: 0 4px 8px rgba(211, 47, 47, 0.2); /* Sombra para resaltar el botón de selección de clases por día al pasar el mouse */
+}
+
+/* CARDS */
+.card-section { display: flex; gap: 20px; margin-bottom: 30px; } /* Sección de tarjetas con diseño de flexbox para organizar las tarjetas en una fila con espacio entre ellas y margen inferior para separar del resto del contenido */
+.stat-card { /* Estilo para las tarjetas de estadísticas con fondo blanco, padding, bordes redondeados y sombra para dar un efecto de elevación */
+    background: var(--blanco); padding: 20px; border-radius: 12px; /* Flexbox para organizar el contenido de la tarjeta con espacio entre el icono y la información de la tarjeta */
+    display: flex; align-items: center; gap: 20px; flex: 1; /* Flexbox para organizar el contenido de la tarjeta con espacio entre el icono y la información de la tarjeta */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Sombra para dar un efecto de elevación a las tarjetas de estadísticas */
+}
+.card-icon { font-size: 2rem; } /* Estilo para el icono de la tarjeta con un tamaño de fuente grande para destacar el icono */
+.card-info h3 { margin: 0; font-size: 0.8rem; color: #888; text-transform: uppercase; } /* Estilo para el título de la tarjeta con tamaño de fuente pequeño, color gris y texto en mayúsculas para diferenciarlo del valor de la tarjeta */
+.card-info p { margin: 5px 0 0; font-size: 1.5rem; font-weight: bold; color: var(--rojo-principal); } /* Estilo para el valor de la tarjeta con tamaño de fuente grande, fuente en negrita y color rojo para destacar el valor de la tarjeta */
+
+/* TABLA */
+.data-table-container { /* Contenedor para la tabla de datos con fondo blanco, padding, bordes redondeados y sombra para dar un efecto de elevación */
+    background: var(--blanco); padding: 25px; /* Fondo blanco para la tabla de datos con padding para separar el contenido del borde */
+    border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Bordes redondeados y sombra para dar un efecto de elevación a la tabla de datos */
+}
+
+table { width: 100%; border-collapse: collapse; margin-top: 15px; } /* Estilo para la tabla con ancho completo, colapsar bordes y margen superior para separar del encabezado de la tabla */
+th { text-align: left; padding: 12px; border-bottom: 2px solid #eee; background: #fafafa; color: #555; } /* Estilo para los encabezados de la tabla con alineación a la izquierda, padding, borde inferior, fondo claro y color de texto gris para diferenciarlo del resto de la tabla */
+td { padding: 15px 12px; border-bottom: 1px solid #eee; } /* Estilo para las celdas de la tabla con padding y borde inferior para separar las filas de la tabla */
+
+/* Botón Asistencia */
+.btn-check { /* Estilo para el botón de marcar asistencia con fondo transparente, borde verde y texto verde para indicar una acción positiva */
+    background: transparent; border: 1px solid var(--verde-ok); /* Borde verde para resaltar el botón de marcar asistencia */
+    color: var(--verde-ok); padding: 6px 18px; /* Espaciado interno para el botón de marcar asistencia */
+    border-radius: 20px; cursor: pointer; font-weight: bold; /* Fuente en negrita para el botón de marcar asistencia */
+    transition: 0.3s; /* Transición suave para el efecto hover en el botón de marcar asistencia */
+}
+
+.btn-check:hover { /* Efecto hover para el botón de marcar asistencia con fondo verde y texto blanco para indicar que el botón es interactivo */
+    background: var(--verde-ok); /* Fondo verde para resaltar el botón de marcar asistencia al pasar el mouse */
+    color: white; /* Texto blanco para resaltar el botón de marcar asistencia al pasar el mouse */
+}
+
+/* Ajuste para el logo en el panel del Coach */
+.nav-left { /* Contenedor para el logo en el header del dashboard del coach con diseño de flexbox para alinear el logo con el texto del nombre del coach */
+    display: flex; /* Flexbox para alinear el logo con el texto del nombre del coach */
+    align-items: center; /* Alinear verticalmente el logo con el texto del nombre del coach */
+}
+
+.nav-left img { /* Estilo para el logo en el header del dashboard del coach con un tamaño ajustado para que se vea bien junto al texto del nombre del coach */
+    height: 35px; /* Ajusta el tamaño aquí si lo ves muy grande o pequeño */
+    width: auto; /* Mantiene la proporción del logo */
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); /* Opcional: le da un toque de profundidad al logo para que destaque más en el header del dashboard del coach */
+}
+
+
+/* --- ESTRUCTURA FIJA ESTILO USUARIO --- */
+@media screen and (max-width: 1024px) {
+    html, body {
+        min-width: 1200px !important; /* Mantiene el ancho de PC */
+        overflow-x: auto !important;  /* Permite deslizar para ver todo */
+    }
+
+    .container-dash {
+        display: flex !important;
+        flex-direction: row !important; /* Menú a la izquierda SIEMPRE */
+        width: 1200px !important;
+    }
+
+    .sidebar {
+        width: 250px !important; /* Ancho real del menú */
+        min-height: 100vh !important;
+        position: sticky !important;
+        top: 0;
+        background-color: #b71c1c !important; /* Rojo Coach */
+    }
+
+    .content {
+        flex: 1 !important;
+        width: 950px !important;
+        padding: 20px !important; 
+        background-color: #f4f4f4 !important;
+    }
+}
+/* ELIMINAMOS EL AZUL A LA FUERZA PARA TODOS LOS LINKS DE LA NAV */
+.nav-right a {
+    color: #ffffff !important;
+    text-decoration: none !important;
+    border: 1px solid #ffffff !important;
+    padding: 7px 15px !important;
+    border-radius: 5px !important;
+    font-size: 0.9rem !important;
+    display: inline-block !important;
+    background: transparent !important;
+    transition: 0.3s !important;
+}
+
+/* EFECTO HOVER PARA AMBOS */
+.nav-right a:hover {
+    background: #ffffff !important;
+    color: #D32F2F !important; /* Rojo principal */
+}

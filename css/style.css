@@ -1,0 +1,137 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #240b36 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+}
+
+/* TARJETA GLASS PURPLE */
+.card {
+    background: rgba(138, 43, 226, 0.1); 
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 2.5rem;
+    border-radius: 30px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    width: 100%;
+}
+
+/* Contenedor para alinear el volver a la izquierda */
+.back-container {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 1rem;
+}
+
+.btn-back {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+.btn-back:hover {
+    color: #bc4be3;
+}
+
+.logo {
+    width: 100%;
+    max-width: 230px;
+    height: auto;
+    margin: 0 auto 1.5rem auto;
+    display: block;
+}
+
+h2 { 
+    color: #ffffff; 
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 10px rgba(138, 43, 227, 0.5);
+}
+
+.input-group {
+    margin-bottom: 1.2rem;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #bc4be3;
+    box-shadow: 0 0 10px rgba(188, 75, 227, 0.3);
+}
+
+.btn-login {
+    background: #ffffff;
+    color: #302b63;
+    border: none;
+    padding: 14px;
+    width: 100%;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    background: #bc4be3;
+    color: white;
+}
+
+/* ENLACES DE ABAJO: Más espacio y color lila */
+.footer-links {
+    margin-top: 2.5rem; 
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.85rem;
+}
+
+.footer-links a {
+    color: #bc4be3; /* Lila brillante para que se note */
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.footer-links span {
+    color: rgba(255, 255, 255, 0.3);
+}
