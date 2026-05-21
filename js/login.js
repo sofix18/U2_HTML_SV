@@ -59,3 +59,4 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+/* auth v1.0 */
