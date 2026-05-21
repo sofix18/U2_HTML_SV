@@ -75,3 +75,4 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+/* register v1.0 */
