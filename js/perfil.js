@@ -197,3 +197,4 @@ function setupPhotoMenu(user) {
         showToast('Foto actualizada.');
     }
 }
+/* perfil v1.0 */
