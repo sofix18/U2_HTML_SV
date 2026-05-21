@@ -204,3 +204,4 @@ function initAdminCRUD() {
         }
     });
 }
+/* dashboard v1.0 */
